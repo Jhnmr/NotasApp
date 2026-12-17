@@ -7,8 +7,8 @@
 <!-- the Compile on Save feature is turned off for the project. -->
 <!-- You can turn off the Compile on Save (or Deploy on Save) setting -->
 <!-- in the project's Project Properties dialog box.-->
-<project name="TemplatesEdwards" default="default" basedir=".">
-    <description>Builds, tests, and runs the project TemplatesEdwards.</description>
+<project name="Clippings" default="default" basedir=".">
+    <description>Builds, tests, and runs the project Clippings.</description>
     <import file="nbproject/build-impl.xml"/>
     <!--
 
@@ -58,7 +58,7 @@
 
     An example of overriding the target for project execution could look like this:
 
-        <target name="run" depends="TemplatesEdwards-impl.jar">
+        <target name="run" depends="Clippings-impl.jar">
             <exec dir="bin" executable="launcher.exe">
                 <arg file="${dist.jar}"/>
             </exec>
@@ -71,7 +71,7 @@
 
     -->
     <target name="package-for-store" depends="jar">
-        <property name="store.jar.name" value="TemplatesEdwards"/> <!-- CAMBIA EL "MYNAMEPROYECT" POR EL NOMBRE DE TU PROYECTO!!!!!!! -->
+        <property name="store.jar.name" value="Clippings"/> <!-- CAMBIA EL "MYNAMEPROYECT" POR EL NOMBRE DE TU PROYECTO!!!!!!! -->
         <property name="store.dir" value="store"/>
         <property name="store.jar" value="${store.dir}/${store.jar.name}.jar"/>
         <echo message="Packaging ${application.title} into a single JAR at ${store.jar}"/>

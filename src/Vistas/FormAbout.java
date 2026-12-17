@@ -75,21 +75,21 @@ public class FormAbout extends javax.swing.JPanel implements java.beans.Customiz
         add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 180, 290, 39));
 
         jLabel4.setFont(new java.awt.Font("Microsoft Tai Le", 1, 14)); // NOI18N
-        jLabel4.setText("Intership Project maded by Students of COVAO.");
+        jLabel4.setText("Internship project made by COVAO students.");
         add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(32, 42, 500, 45));
 
         jLabel5.setFont(new java.awt.Font("Microsoft Tai Le", 1, 14)); // NOI18N
-        jLabel5.setText("developed it for the  management and use of pre-designed notes, ");
+        jLabel5.setText("built to manage and reuse pre-written text templates,");
         add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 90, 534, 45));
 
-        jLabel6.setText("jLabel6");
+        jLabel6.setText("");
         add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(677, 269, -1, -1));
 
-        jLabel7.setText("jLabel7");
+        jLabel7.setText("");
         add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(677, 269, -1, -1));
 
         jLabel8.setFont(new java.awt.Font("Microsoft Tai Le", 1, 14)); // NOI18N
-        jLabel8.setText("made in Java, in November 2023.");
+        jLabel8.setText("written in Java (Swing + FlatLaf) in November 2023.");
         add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 140, 534, 39));
     }// </editor-fold>//GEN-END:initComponents
 

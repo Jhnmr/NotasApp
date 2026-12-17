@@ -54,7 +54,7 @@ public class BLTemplate {
             
             for (int i = 0; i < archivos.length; i++) {
                 
-                File archivo = new File(inactivo + "\\" +  archivos[i]);
+                File archivo = new File(inactivo + File.separator + archivos[i]);
                 if (archivo.exists()) {
                     Path p = Paths.get(area + "/" + archivos[i]);
                     daltemp.ValidadInactivacion(p);

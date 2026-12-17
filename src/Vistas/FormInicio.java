@@ -32,8 +32,8 @@ public class FormInicio extends javax.swing.JPanel {
                 + "font:$h1.font");
         //scaleImage();
         VerificarCarpetas();
-        CargarInputs(true);
         LlenarCbxArea();
+        CargarInputs(true);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -42,8 +42,8 @@ public class FormInicio extends javax.swing.JPanel {
 
     public void VerificarCarpetas(){
          String homeDir = System.getProperty("user.home");
-    String ruta = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Activos";
-    String rutaInac = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Inactivos";
+    String ruta = util.AppPaths.ACTIVOS;
+    String rutaInac = util.AppPaths.INACTIVOS;
     BL.BLArea blar = new BL.BLArea();
 
     blar.VerificarCarpetas(ruta, rutaInac);
@@ -51,12 +51,12 @@ public class FormInicio extends javax.swing.JPanel {
     
     public void LlenarCbxArea(){
        String homeDir = System.getProperty("user.home");
-    String ruta = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Activos";
+    String ruta = util.AppPaths.ACTIVOS;
     BL.BLArea bla = new BL.BLArea();
     List<String> datos = new ArrayList<>();
     bla.CargarCombo(ruta, datos);
     cbxArea.removeAllItems();
-    for (int i = 1; i < datos.size(); i++) {
+    for (int i = 0; i < datos.size(); i++) {
         String dato = datos.get(i);
         cbxArea.addItem(dato);
     }
@@ -65,7 +65,7 @@ public class FormInicio extends javax.swing.JPanel {
     
     public void LlenarCbxTipoC(){
        String homeDir = System.getProperty("user.home");
-    String ruta = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Activos" + File.separator + cbxArea.getSelectedItem();
+    String ruta = util.AppPaths.ACTIVOS + File.separator + cbxArea.getSelectedItem();
     BL.BLTipoTemplate bltt = new BL.BLTipoTemplate();
     List<String> datos = new ArrayList<>();
     bltt.CargarCombo(ruta, datos);
@@ -82,7 +82,7 @@ public class FormInicio extends javax.swing.JPanel {
        BL.BLTemplate bltemp = new BL.BLTemplate();
     
     String homeDir = System.getProperty("user.home");
-    String area = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Activos" + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem();
+    String area = util.AppPaths.ACTIVOS + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem();
     List<String> datos = new ArrayList<>();
     cbxClipping.removeAllItems();
     bltemp.LlenarCombo(area, datos);
@@ -96,7 +96,7 @@ public class FormInicio extends javax.swing.JPanel {
 
         String homeDir = System.getProperty("user.home");
     String OpcCombo = (String) cbxClipping.getSelectedItem();
-    ETemplate obj = new ET.ETemplate(OpcCombo, true, "", homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Activos" + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem());
+    ETemplate obj = new ET.ETemplate(OpcCombo, true, "", util.AppPaths.ACTIVOS + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem());
     BL.BLTemplate bltemp = new BL.BLTemplate();
     bltemp.CargarInputs(obj);
 
@@ -135,9 +135,13 @@ public class FormInicio extends javax.swing.JPanel {
         if (flag == true) {
         BL.BLTemplate bltemp = new BL.BLTemplate();
         String OpcCombo = (String) cbxClipping.getSelectedItem();
+        if (OpcCombo == null) {
+            textFields = new javax.swing.JTextField[0];
+            return;
+        }
         String homeDir = System.getProperty("user.home");
-        String area = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Activos" + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem();
-        String areaInac = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Inactivos" + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem();
+        String area = util.AppPaths.ACTIVOS + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem();
+        String areaInac = util.AppPaths.INACTIVOS + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem();
         ETemplate obj = new ET.ETemplate(OpcCombo, true, "", area);
         if (ret == true) {
             bltemp.ValidarInactivacion(area, areaInac);
@@ -173,7 +177,7 @@ public class FormInicio extends javax.swing.JPanel {
 
     public void scaleImage() {
          String homeDir = System.getProperty("user.home");
-    ImageIcon Icon = new ImageIcon(homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "src" + File.separator + "icon" + File.separator + "png" + File.separator + "cerrar.png");
+    ImageIcon Icon = new ImageIcon(getClass().getResource("/icon/png/cerrar.png"));
     Image img = Icon.getImage();
     Image imgScale = img.getScaledInstance(close.getWidth(), close.getHeight(), Image.SCALE_SMOOTH);
     ImageIcon scaledIcon = new ImageIcon(imgScale);
@@ -184,8 +188,8 @@ public class FormInicio extends javax.swing.JPanel {
 
        String homeDir = System.getProperty("user.home");
     String OpcCombo = (String) cbxClipping.getSelectedItem();
-    String rutaAct = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Activos" + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem() + File.separator + OpcCombo + ".txt";
-    String rutaInact = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Inactivos" + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem() + File.separator + OpcCombo + ".txt";
+    String rutaAct = util.AppPaths.ACTIVOS + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem() + File.separator + OpcCombo + ".txt";
+    String rutaInact = util.AppPaths.INACTIVOS + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem() + File.separator + OpcCombo + ".txt";
     String area = "MES\\";
 
     ETemplate obj = new ET.ETemplate(OpcCombo, true, "", area);
@@ -201,6 +205,9 @@ public class FormInicio extends javax.swing.JPanel {
     }
 
     public void EliminarInputs() {
+        if (textFields == null) {
+            return;
+        }
 
         for (javax.swing.JTextField textField : textFields) {
             remove(textField);
@@ -299,7 +306,7 @@ public class FormInicio extends javax.swing.JPanel {
         txtAreaTemplate.setEditable(false);
         add(txtAreaTemplate, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 210, 490, 270));
 
-        btnInactivar.setBackground(new java.awt.Color(204, 0, 51));
+        btnInactivar.setBackground(new java.awt.Color(79, 70, 229));
         btnInactivar.setFont(new java.awt.Font("Kanit", 0, 14)); // NOI18N
         btnInactivar.setForeground(new java.awt.Color(255, 255, 255));
         btnInactivar.setText("Inactivate");
@@ -336,7 +343,7 @@ public class FormInicio extends javax.swing.JPanel {
         });
         add(btnCargar, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 490, -1, 30));
 
-        btnEditar.setBackground(new java.awt.Color(204, 0, 51));
+        btnEditar.setBackground(new java.awt.Color(79, 70, 229));
         btnEditar.setFont(new java.awt.Font("Kanit", 0, 14)); // NOI18N
         btnEditar.setForeground(new java.awt.Color(255, 255, 255));
         btnEditar.setText("Edit");
@@ -347,7 +354,7 @@ public class FormInicio extends javax.swing.JPanel {
         });
         add(btnEditar, new org.netbeans.lib.awtextra.AbsoluteConstraints(122, 490, 70, 30));
 
-        jSeparator4.setForeground(new java.awt.Color(204, 0, 51));
+        jSeparator4.setForeground(new java.awt.Color(79, 70, 229));
         add(jSeparator4, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 40, 150, 10));
 
         jLabel3.setFont(new java.awt.Font("Kanit", 0, 12)); // NOI18N
@@ -358,7 +365,7 @@ public class FormInicio extends javax.swing.JPanel {
         jLabel4.setText("Area");
         add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 40, -1, -1));
 
-        jSeparator6.setForeground(new java.awt.Color(204, 0, 51));
+        jSeparator6.setForeground(new java.awt.Color(79, 70, 229));
         add(jSeparator6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 150, 10));
 
         jLabel5.setFont(new java.awt.Font("Kanit", 0, 12)); // NOI18N
@@ -397,7 +404,7 @@ public class FormInicio extends javax.swing.JPanel {
         });
         add(cbxArea, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 150, 30));
 
-        jSeparator7.setForeground(new java.awt.Color(204, 0, 51));
+        jSeparator7.setForeground(new java.awt.Color(79, 70, 229));
         add(jSeparator7, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 40, 150, 10));
 
         btnAyuda.setBackground(new java.awt.Color(51, 51, 51));
@@ -465,7 +472,7 @@ public class FormInicio extends javax.swing.JPanel {
         String homeDir = System.getProperty("user.home");
     String nombre = (String) cbxClipping.getSelectedItem();
     String contenido = (String) txtAreaTemplate.getText();
-    String area = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Activos" + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem(); 
+    String area = util.AppPaths.ACTIVOS + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem(); 
     ET.ETemplate obj = new ET.ETemplate(nombre, true, contenido, area);
     try {
         Clipping.showForm(new Vistas.FormEditarClipping(obj));

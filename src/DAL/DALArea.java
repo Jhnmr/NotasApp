@@ -22,6 +22,7 @@ public class DALArea {
             }
         }
 
+        java.util.Collections.sort(datos, String.CASE_INSENSITIVE_ORDER);
         return datos;
 
     }
@@ -31,8 +32,7 @@ public class DALArea {
         File directoriobase = new File(ruta);
 
         if (!directoriobase.exists()) {
-        // Si la ruta no existe, se crea en el disco local C:
-        directoriobase = new File("C:\\Users\\"+System.getProperty("user.name") +"\\Desktop\\Clipping\\Archivos\\Activos" + ruta);
+        directoriobase.mkdirs();
         }
         
         if (directoriobase.isDirectory() && directoriobase.exists()) {
@@ -48,7 +48,7 @@ public class DALArea {
                     if (!issue.exists()) {
                         issue.mkdirs();
                     }
-                    File inactivo = new File(rutaInac + "\\" + carpeta.getName());
+                    File inactivo = new File(rutaInac + File.separator + carpeta.getName());
                     if (!inactivo.exists()) {
                         inactivo.mkdirs();
                     }

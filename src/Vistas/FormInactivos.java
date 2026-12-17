@@ -29,12 +29,12 @@ public class FormInactivos extends javax.swing.JPanel {
     public void LlenarCbxArea(){ //mediante este metodo se llena el combobox de area, leyendo la carpeta y trayendo los directorios del mismo
  // Mediante este método se llena el combobox de área, leyendo la carpeta y trayendo los directorios del mismo
     String homeDir = System.getProperty("user.home");
-    String ruta = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Inactivos";
+    String ruta = util.AppPaths.INACTIVOS;
     BL.BLArea bla = new BL.BLArea();
     List<String> datos = new ArrayList<>();
     bla.CargarCombo(ruta, datos);
     cbxArea.removeAllItems();
-    for (int i = 1; i < datos.size(); i++) {
+    for (int i = 0; i < datos.size(); i++) {
         String dato = datos.get(i);
         cbxArea.addItem(dato);
     }
@@ -43,7 +43,7 @@ public class FormInactivos extends javax.swing.JPanel {
     
     public void LlenarCbxTipoC(){
         String homeDir = System.getProperty("user.home");
-    String ruta = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Inactivos" + File.separator + cbxArea.getSelectedItem();
+    String ruta = util.AppPaths.INACTIVOS + File.separator + cbxArea.getSelectedItem();
     BL.BLTipoTemplate bltt = new BL.BLTipoTemplate();
     List<String> datos = new ArrayList<>();
     bltt.CargarCombo(ruta, datos);
@@ -61,7 +61,7 @@ public class FormInactivos extends javax.swing.JPanel {
         BL.BLTemplate bltemp = new BL.BLTemplate();
     
     String homeDir = System.getProperty("user.home");
-    String area = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Inactivos" + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem();
+    String area = util.AppPaths.INACTIVOS + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem();
     List<String> datos = new ArrayList<>();
     cbxClipping.removeAllItems();
     bltemp.LlenarCombo(area, datos);
@@ -73,8 +73,8 @@ public class FormInactivos extends javax.swing.JPanel {
 
     public void ActivarTemplate() {
         String homeDir = System.getProperty("user.home");
-    String ruta = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Inactivos" + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem() + File.separator + cbxClipping.getSelectedItem();
-    String rutaActiva = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Activos" + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem() + File.separator + cbxClipping.getSelectedItem();
+    String ruta = util.AppPaths.INACTIVOS + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem() + File.separator + cbxClipping.getSelectedItem();
+    String rutaActiva = util.AppPaths.ACTIVOS + File.separator + cbxArea.getSelectedItem() + File.separator + cbxTipo.getSelectedItem() + File.separator + cbxClipping.getSelectedItem();
     BL.BLTemplate bltemp = new BL.BLTemplate();
 
     bltemp.ActivarTemplate(ruta, rutaActiva);
@@ -121,7 +121,7 @@ public class FormInactivos extends javax.swing.JPanel {
         });
         add(cbxClipping, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 50, 150, 30));
 
-        btnActivar.setBackground(new java.awt.Color(204, 0, 51));
+        btnActivar.setBackground(new java.awt.Color(79, 70, 229));
         btnActivar.setFont(new java.awt.Font("Kanit", 0, 14)); // NOI18N
         btnActivar.setForeground(new java.awt.Color(255, 255, 255));
         btnActivar.setText("Activar");
@@ -180,13 +180,13 @@ public class FormInactivos extends javax.swing.JPanel {
         jLabel3.setText("Type");
         add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 30, -1, 20));
 
-        jSeparator4.setForeground(new java.awt.Color(204, 0, 51));
+        jSeparator4.setForeground(new java.awt.Color(79, 70, 229));
         add(jSeparator4, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 90, 150, 10));
 
-        jSeparator5.setForeground(new java.awt.Color(204, 0, 51));
+        jSeparator5.setForeground(new java.awt.Color(79, 70, 229));
         add(jSeparator5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 90, 150, 10));
 
-        jSeparator6.setForeground(new java.awt.Color(204, 0, 51));
+        jSeparator6.setForeground(new java.awt.Color(79, 70, 229));
         add(jSeparator6, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 90, 150, 10));
 
         btnAyuda.setFont(new java.awt.Font("Kanit", 0, 14)); // NOI18N

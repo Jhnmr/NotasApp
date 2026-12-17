@@ -37,7 +37,7 @@ public class DALTemplate {
 
     public void EditarTemplate(String nombre, String contenido) throws IOException {
         String homeDir = System.getProperty("user.home");
-        File ruta = new File(homeDir, "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Activos");
+        File ruta = new File(util.AppPaths.ACTIVOS);
 
         if (!ruta.exists()) {
             ruta.mkdirs();
