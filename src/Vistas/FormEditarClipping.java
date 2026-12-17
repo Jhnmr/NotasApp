@@ -90,7 +90,7 @@ public class FormEditarClipping extends javax.swing.JPanel implements java.beans
         });
         jPanel1.add(textArea, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 80, 400, 240));
 
-        btnEditar.setBackground(new java.awt.Color(204, 0, 51));
+        btnEditar.setBackground(new java.awt.Color(79, 70, 229));
         btnEditar.setFont(new java.awt.Font("Kanit", 0, 14)); // NOI18N
         btnEditar.setForeground(new java.awt.Color(255, 255, 255));
         btnEditar.setText("Save");
@@ -110,7 +110,7 @@ public class FormEditarClipping extends javax.swing.JPanel implements java.beans
         });
         jPanel1.add(btnAyuda, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 330, -1, 30));
 
-        jSeparator3.setForeground(new java.awt.Color(204, 0, 51));
+        jSeparator3.setForeground(new java.awt.Color(79, 70, 229));
         jPanel1.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 70, 220, 10));
 
         txtNombre.setEditable(false);

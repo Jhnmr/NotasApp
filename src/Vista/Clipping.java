@@ -64,6 +64,8 @@ public class Clipping extends javax.swing.JFrame {
 
      // Método principal que inicia la aplicación
     public static void main(String args[]) {
+        // Crea las carpetas de trabajo (~/Clippings) si no existen
+        util.AppPaths.asegurarCarpetas();
         // Instala la fuente Roboto para la interfaz gráfica
         FlatRobotoFont.install();
         // Registra el origen personalizado de los valores predeterminados de FlatLaf

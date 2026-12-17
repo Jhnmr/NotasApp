@@ -193,7 +193,7 @@ public void agregarDirectorio() {
 
     // Establecer la ruta inicial del JFileChooser en el escritorio
     String homeDir = System.getProperty("user.home");
-    String escritorio = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Activos";
+    String escritorio = util.AppPaths.ACTIVOS;
     fileChooser.setCurrentDirectory(new File(escritorio));
 
     int result = fileChooser.showOpenDialog(this);

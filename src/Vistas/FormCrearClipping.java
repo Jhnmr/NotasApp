@@ -38,7 +38,7 @@ public class FormCrearClipping extends javax.swing.JPanel implements java.beans.
         String area = cbxArea.getSelectedItem().toString();
         String tipo = cbxTipo.getSelectedItem().toString();
         
-        String ruta = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Activos" + File.separator + area + File.separator + tipo;
+        String ruta = util.AppPaths.ACTIVOS + File.separator + area + File.separator + tipo;
         
         ET.ETemplate etemp = new ET.ETemplate(nombre, true, contenido, ruta);
         
@@ -49,14 +49,14 @@ public class FormCrearClipping extends javax.swing.JPanel implements java.beans.
 
     public void LlenarCbxArea() {
        String homeDir = System.getProperty("user.home");
-        String ruta = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Activos";
+        String ruta = util.AppPaths.ACTIVOS;
         
         BL.BLArea bla = new BL.BLArea();
         List<String> datos = new ArrayList<>();
         bla.CargarCombo(ruta, datos);
         
         cbxArea.removeAllItems();
-        for (int i = 1; i < datos.size(); i++) {
+        for (int i = 0; i < datos.size(); i++) {
             String dato = datos.get(i);
             cbxArea.addItem(dato);
         }
@@ -65,8 +65,12 @@ public class FormCrearClipping extends javax.swing.JPanel implements java.beans.
 
     public void LlenarCbxTipoC() {
          String homeDir = System.getProperty("user.home");
+        if (cbxArea.getSelectedItem() == null) {
+            cbxTipo.removeAllItems();
+            return;
+        }
         String area = cbxArea.getSelectedItem().toString();
-        String ruta = homeDir + File.separator + "Downloads" + File.separator + "Clipping" + File.separator + "Archivos" + File.separator + "Activos" + File.separator + area;
+        String ruta = util.AppPaths.ACTIVOS + File.separator + area;
         
         BL.BLTipoTemplate bltt = new BL.BLTipoTemplate();
         List<String> datos = new ArrayList<>();
@@ -129,7 +133,7 @@ public class FormCrearClipping extends javax.swing.JPanel implements java.beans.
         });
         add(inpNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 70, 200, 30));
 
-        jSeparator1.setForeground(new java.awt.Color(204, 0, 51));
+        jSeparator1.setForeground(new java.awt.Color(79, 70, 229));
         add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 120, 210, 10));
 
         jLabel1.setFont(new java.awt.Font("Kanit", 0, 14)); // NOI18N
@@ -137,7 +141,7 @@ public class FormCrearClipping extends javax.swing.JPanel implements java.beans.
         jLabel1.setText("Type");
         add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 70, 140, 20));
 
-        btnGuardar.setBackground(new java.awt.Color(204, 0, 51));
+        btnGuardar.setBackground(new java.awt.Color(79, 70, 229));
         btnGuardar.setFont(new java.awt.Font("Kanit", 0, 14)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
         btnGuardar.setText("Create");
@@ -165,7 +169,7 @@ public class FormCrearClipping extends javax.swing.JPanel implements java.beans.
         cbxTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1" }));
         add(cbxTipo, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 90, 210, 30));
 
-        jSeparator2.setForeground(new java.awt.Color(204, 0, 51));
+        jSeparator2.setForeground(new java.awt.Color(79, 70, 229));
         add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 100, 200, 30));
 
         jLabel4.setFont(new java.awt.Font("Kanit", 0, 14)); // NOI18N
@@ -173,7 +177,7 @@ public class FormCrearClipping extends javax.swing.JPanel implements java.beans.
         jLabel4.setText("Area");
         add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, 140, 30));
 
-        jSeparator3.setForeground(new java.awt.Color(204, 0, 51));
+        jSeparator3.setForeground(new java.awt.Color(79, 70, 229));
         add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 70, 210, 10));
 
         cbxArea.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1" }));
@@ -184,7 +188,7 @@ public class FormCrearClipping extends javax.swing.JPanel implements java.beans.
         });
         add(cbxArea, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 40, 210, 30));
 
-        jSeparator4.setForeground(new java.awt.Color(204, 0, 51));
+        jSeparator4.setForeground(new java.awt.Color(79, 70, 229));
         add(jSeparator4, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 120, 210, 10));
 
         jLabel5.setFont(new java.awt.Font("Kanit", 0, 14)); // NOI18N
