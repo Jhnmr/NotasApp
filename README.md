@@ -56,3 +56,7 @@ src/theme               colores de FlatLaf (claro y oscuro)
 
 Proyecto de práctica profesional de estudiantes del COVAO (noviembre de 2023), por José Emanuel Torres y
 Jhonmar Arguello.
+
+## Licencia
+
+Código privado. Todos los derechos reservados: se puede ver como muestra de trabajo, pero no copiar ni usar sin permiso. Ver [LICENSE](LICENSE).
